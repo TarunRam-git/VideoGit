@@ -4,7 +4,7 @@
 >
 > This is an evidence map, not a replacement for the authoritative
 > [`VideoGit_Engineering_Plan.md`](./VideoGit_Engineering_Plan.md). The implementation is in
-> `snipsnap/`.
+> `videogit/`.
 
 ## Current result
 
@@ -18,10 +18,10 @@ React/Zustand renderer
   -> canonical model / OTIO / semantic diff / three-way merge / native Git
 ```
 
-SnipSnap contains no video-editing controls. Resolve remains the editor. The save bridge observes
+VideoGit contains no video-editing controls. Resolve remains the editor. The save bridge observes
 Resolve's persisted `lastModifiedDate`, atomically exports once per distinct save marker, and makes
 only the newest validated snapshot WORKING. `HEAD -> WORKING` is shown as separate semantic hunks;
-only an explicit SnipSnap commit creates history. Manual OTIO watching remains a fallback. Commits
+only an explicit VideoGit commit creates history. Manual OTIO watching remains a fallback. Commits
 are previewed from locally linked, browser-compatible media through a restricted Electron protocol.
 
 An additive V2 LAN-demo slice now lets one desktop host a project and another join with a pairing
@@ -33,9 +33,9 @@ divergence under peer-qualified branches, and Push rejects stale or non-fast-for
 This LAN slice is not a hosted collaboration system. It has no NAT traversal, relay, discovery,
 permissions, cloud storage, FFmpeg proxy generation, background queue, or upload of newly introduced
 peer media during Push. Both computers must be able to reach each other on the same network, the host
-must keep SnipSnap open, and current originals are sent when no pre-existing proxy asset is available.
+must keep VideoGit open, and current originals are sent when no pre-existing proxy asset is available.
 
-An approved V2 Kdenlive native-save slice lets a saved `.kdenlive` project become a watched SnipSnap project and
+An approved V2 Kdenlive native-save slice lets a saved `.kdenlive` project become a watched VideoGit project and
 prepares any immutable commit for Kdenlive through an atomic OTIO handoff. Every handoff includes a
 validated JSON fidelity report. A native `Ctrl+S` updates WORKING and regenerates the sibling OTIO;
 the native file itself remains outside Git and untouched. This is bounded cut-timeline parsing, not a
@@ -49,7 +49,7 @@ its command line cannot invoke that importer.
 |---|---|---|---|
 | Stable IDs, integer half-open frame ranges, rational FPS, bounded fields, full relationship validation | `src/domain/` Zod schemas and frame helpers | `tests/domain.test.ts` | Automated |
 | Deterministic NFC canonical JSON | `src/domain/canonical.ts` | key-order, Unicode, digest, and stable UUID property tests | Automated |
-| Minimal Resolve OTIO cut subset | `src/adapters/otio/` imports/exports tracks, clips, gaps, timing, and SnipSnap caption metadata | `tests/otio.test.ts`, including parse by official OpenTimelineIO 0.18.1 when installed | Automated for OTIO; Resolve validation pending |
+| Minimal Resolve OTIO cut subset | `src/adapters/otio/` imports/exports tracks, clips, gaps, timing, and VideoGit caption metadata | `tests/otio.test.ts`, including parse by official OpenTimelineIO 0.18.1 when installed | Automated for OTIO; Resolve validation pending |
 | Kdenlive native-save vertical slice | `src/adapters/kdenlive/` parses the bounded MLT cut subset, watches native saves, immediately updates WORKING, atomically regenerates sibling OTIO, and retains immutable handoffs/loss reports | `tests/kdenlive-native.test.ts`, `tests/kdenlive.test.ts`, `tests/kdenlive-launcher.test.ts`, `tests/kdenlive.integration.test.ts`, and packaged `tests/e2e/kdenlive.spec.ts` | Automated plus live Linux/Kdenlive gate |
 | Footage and machine-local paths never enter Git | canonical assets contain fingerprint/name/length; relink URLs live in untracked `media-links.json` application state | Git integration asserts the commit tree contains only `timeline.json` and its blob has no source path | Automated |
 | Real Git commits, branches, refs, tags, merge-base, and two-parent commits | `src/git/` uses native Git plumbing through `spawn` argument arrays with `shell: false`; Git pack/delta maintenance compacts similar snapshots without changing their logical format | `tests/git.integration.test.ts` and `tests/application.integration.test.ts` inspect actual object types, parents, trees, refs, tags, compaction behavior, and `git fsck` | Automated |
@@ -74,7 +74,7 @@ its command line cannot invoke that importer.
 
 ## Verification commands
 
-Run from `snipsnap/` with the repository-pinned Node 22.22.0:
+Run from `videogit/` with the repository-pinned Node 22.22.0:
 
 ```bash
 mise exec -- npm run typecheck
@@ -94,7 +94,7 @@ The test layers deliberately prove different things:
   preload -> IPC -> services -> Git -> immutable preview plan rather than replacing the API with
   mocks; it also launches two app instances for a real Host -> Join -> Push UI journey;
 - the packaging check verifies Electron Forge can produce the platform package (for example,
-  `out/SnipSnap-win32-x64/SnipSnap.exe` on Windows), and E2E launches that package's generated
+  `out/VideoGit-win32-x64/VideoGit.exe` on Windows), and E2E launches that package's generated
   `resources/app.asar` through the Electron automation harness.
 
 ## Honest validation boundary
@@ -105,7 +105,7 @@ previewed. Generated files are accepted by official
 OpenTimelineIO 0.18.1. Before calling V1.5 release-ready, run this manual gate:
 
 1. Open a timeline containing multiple tracks, clips, and gaps in the supported Resolve version.
-2. Start save sync in SnipSnap, save the Resolve project once, and confirm the bridge reports the
+2. Start save sync in VideoGit, save the Resolve project once, and confirm the bridge reports the
    correct project/timeline without requiring a manually named OTIO file.
 3. Change at least two supported fields, save once, and confirm WORKING automatically shows two or
    more cumulative `HEAD -> WORKING` hunks while HEAD and INDEX remain unchanged.
@@ -116,7 +116,7 @@ OpenTimelineIO 0.18.1. Before calling V1.5 release-ready, run this manual gate:
 6. Add the real exported OTIO (with private paths/media removed) to `tests/fixtures/` as a
    regression fixture.
 
-OTIO core has no portable caption schema. V1 preserves SnipSnap captions through namespaced OTIO
+OTIO core has no portable caption schema. V1 preserves VideoGit captions through namespaced OTIO
 metadata and tests that semantic round trip, but it does not claim that Resolve recreates native
 caption objects. That fidelity must remain explicit rather than silently advertised.
 
@@ -141,7 +141,7 @@ publication. It does not claim native effect/composition fidelity. See
 - Media received from a LAN peer is stored under `v1-data/media/sha256/` by its full content digest.
   Partial files and download metadata remain restart-safe until verification succeeds. Pairing and
   remote metadata stay in application storage, outside the project Git repository.
-- The custom `snipsnap-media://asset/<project>/<fingerprint>` handler resolves only registered
+- The custom `videogit-media://asset/<project>/<fingerprint>` handler resolves only registered
   sidecar links in the main process. The renderer never receives arbitrary filesystem access.
 - The BrowserWindow is sandboxed with context isolation on and Node integration off.
 - The preload exposes only named workflow methods. Node filesystem/process/Git APIs are not

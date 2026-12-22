@@ -6,16 +6,16 @@
 > **Status:** Authoritative V1 implementation plan. The system-architecture and cross-NLE documents are roadmap and research documents; if they conflict with this file, this file wins.
 
 > **Approved V1.5 clarification (updated 2026-08-30):** DaVinci Resolve is the only video editor.
-> The SnipSnap renderer must not expose timeline editing controls. Its local Resolve bridge observes
+> The VideoGit renderer must not expose timeline editing controls. Its local Resolve bridge observes
 > the persisted project save marker and atomically exports one OTIO snapshot per new saved state.
-> The newest save replaces WORKING automatically; SnipSnap never queues saves or turns them into
+> The newest save replaces WORKING automatically; VideoGit never queues saves or turns them into
 > hidden commits. The renderer reviews and stages semantic changes, commits canonical snapshots, and previews an
 > immutable selected commit using locally linked media. Browser-compatible source playback is the
 > initial preview path; managed CAS, CFR proxy generation, arbitrary effects, and verified renders
 > remain D1/V2 work.
 
 > **Approved V2 Kdenlive native-save vertical slice (updated 2026-08-31):** Kdenlive may act as a second
-> timeline editor through its supported OpenTimelineIO import/export commands. SnipSnap may import
+> timeline editor through its supported OpenTimelineIO import/export commands. VideoGit may import
 > a Kdenlive-exported `.otio` or the cut-only timeline subset of a native `.kdenlive`/MLT document,
 > reconcile rewritten identifiers into the canonical model,
 > and export an immutable commit to an atomic OTIO handoff that opens in Kdenlive. Every handoff
@@ -23,7 +23,7 @@
 > ranges, media references, and markers are the supported interchange level. Captions, arbitrary
 > effects, transitions, generators, disabled state, colour labels, Resolve Color/Fusion graphs,
 > and editor-specific metadata must be reported as nonportable or best-effort rather than silently
-> claimed. When connected to a native project, SnipSnap watches the saved file, converts each
+> claimed. When connected to a native project, VideoGit watches the saved file, converts each
 > distinct `Ctrl+S` state into canonical WORKING, and atomically regenerates a sibling `.otio`.
 > It never writes the native project or automates Kdenlive's UI. Canonical JSON remains the only
 > Git source of truth; native effect/composition fidelity and baked cross-editor renders remain out

@@ -1,6 +1,6 @@
 """Find DaVinci Resolve's scripting module and connect to the application.
 
-Every SnipSnap script needs the same three things, and getting any of them
+Every VideoGit script needs the same three things, and getting any of them
 wrong looks like a missing module rather than a missing Resolve:
 
 * the module lives inside the Resolve install, not on the usual import path;

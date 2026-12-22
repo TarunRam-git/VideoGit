@@ -1,4 +1,4 @@
-# SnipSnap project handoff
+# VideoGit project handoff
 
 > Snapshot date: 2026-08-31
 >
@@ -9,11 +9,11 @@
 ## Paste this into a fresh coding-agent conversation
 
 ```text
-Continue work on SnipSnap in this repository. First read AGENTS.md, docs/README.md,
+Continue work on VideoGit in this repository. First read AGENTS.md, docs/README.md,
 docs/VideoGit_Engineering_Plan.md, docs/V1_IMPLEMENTATION_STATUS.md, and docs/HANDOFF.md.
 Then inspect git status/log and the implementation before proposing or changing anything.
 
-Preserve the core product rule: DaVinci Resolve is the editor; SnipSnap reviews, versions,
+Preserve the core product rule: DaVinci Resolve is the editor; VideoGit reviews, versions,
 branches, merges, previews, and exports immutable timeline state. Do not add in-app video editing.
 Git stores canonical timeline snapshots and ancestry; semantic diff/staging/merge stay in
 TypeScript and Git must not text-merge timeline.json. Keep renderer -> typed preload IPC -> main
@@ -32,7 +32,7 @@ inspect the diff, and use conventional commits without sweeping unrelated change
 - Remote-tracking state at audit start: clean and equal to `origin/main`
 - Application implementation baseline before these handoff docs: `520a8b8`
   (`fix(preview): disable Windows video overlays`)
-- Electron application: `snipsnap/`
+- Electron application: `videogit/`
 - Resolve scripts: `resolve/`
 - Official scope rules: `AGENTS.md`
 
@@ -40,7 +40,7 @@ Do not hard-reset to the baseline hash. It is an orientation marker, not a resto
 
 ## Product decision
 
-SnipSnap has a Resolve-first workflow plus an approved Kdenlive native-save/OTIO interchange slice:
+VideoGit has a Resolve-first workflow plus an approved Kdenlive native-save/OTIO interchange slice:
 
 ```text
 Resolve save
@@ -59,7 +59,7 @@ Kdenlive Ctrl+S
   -> semantic INDEX staging / native Git commit
 ```
 
-There is no editor in SnipSnap. The command reducer remains as pure domain/application support and
+There is no editor in VideoGit. The command reducer remains as pure domain/application support and
 test tooling, but renderer IPC does not expose timeline editing commands.
 
 The source of truth is canonical JSON, not `.drp`, raw `.otio`, `.kdenlive`, or MLT. OTIO is an
@@ -79,7 +79,7 @@ metadata, so the hub must reconcile into stable canonical identities before diff
 - `src/adapters/otio/otio.ts` imports/exports the supported OTIO subset, preserves unmodelled JSON
   in `extras`, stores stable IDs under `metadata.videogit`, reports unsupported objects, and keeps
   machine-local media URLs in a sidecar map.
-- Captions are SnipSnap metadata represented through OTIO clips because OTIO core has no portable
+- Captions are VideoGit metadata represented through OTIO clips because OTIO core has no portable
   native caption schema.
 
 ### Semantic changes and Git
@@ -113,18 +113,18 @@ metadata, so the hub must reconcile into stable canonical identities before diff
 
 ### Resolve integration
 
-- `resolve/SnipSnapSaveBridge.py` polls Resolve's persisted `lastModifiedDate` marker, exports the
+- `resolve/VideoGitSaveBridge.py` polls Resolve's persisted `lastModifiedDate` marker, exports the
   active timeline once per distinct saved state, publishes OTIO atomically, and emits JSON-line
   events.
 - `ResolveBridgeService` validates bridge events. Windows uses `pyw -3` to avoid a visible console.
-- Only the project currently open in SnipSnap owns the active Resolve bridge.
+- Only the project currently open in VideoGit owns the active Resolve bridge.
 - A Resolve-database fallback copies SQLite before reading, reconstructs tracks/cuts/gaps, and
   probes MP4/MOV media for frame rate and dimensions instead of guessing.
 - `source-sync.ts` reconciles rewritten sequence, track, asset, clip, gap, transition, and caption
   IDs so ordinary Resolve rewrites do not appear as noisy delete/add pairs.
 - Manual watched OTIO remains a fallback. That directory watcher has a short coalescing delay;
   managed Resolve save sync is marker-driven rather than edit-event debounce.
-- `SnipSnapSync.py` and its sibling `resolve_connection.py` can be installed in Resolve's Scripts
+- `VideoGitSync.py` and its sibling `resolve_connection.py` can be installed in Resolve's Scripts
   menu and export `.drp` + timeline OTIO + manifest.
 
 ### Renderer and preview
@@ -171,12 +171,12 @@ metadata, so the hub must reconcile into stable canonical identities before diff
 ### Linux
 
 - Forge has Debian/RPM makers and the Python connection helper includes `/opt/resolve` paths.
-- `SnipSnapSync.py` writes Linux exports to `$XDG_DATA_HOME/SnipSnap/resolve` or
-  `~/.local/share/SnipSnap/resolve`.
+- `VideoGitSync.py` writes Linux exports to `$XDG_DATA_HOME/VideoGit/resolve` or
+  `~/.local/share/VideoGit/resolve`.
 - The Electron `defaultResolveRoots`, `resolveDatabaseRoots`, and `resolveScriptFolders` functions
   now have explicit Linux/XDG defaults plus `/opt/resolve` script discovery, with integration tests.
-- Environment overrides exist: `SNIPSNAP_RESOLVE_ROOT`, `SNIPSNAP_RESOLVE_DATABASE`,
-  `SNIPSNAP_RESOLVE_SCRIPTS`, and `SNIPSNAP_RESOLVE_SCAN` for nonstandard installations.
+- Environment overrides exist: `VIDEOGIT_RESOLVE_ROOT`, `VIDEOGIT_RESOLVE_DATABASE`,
+  `VIDEOGIT_RESOLVE_SCRIPTS`, and `VIDEOGIT_RESOLVE_SCAN` for nonstandard installations.
 - The Electron app and Kdenlive handoff have been exercised in an Omarchy Hyprland/Wayland session;
   Kdenlive requires its explicit File > OpenTimelineIO Import action because a positional `.otio`
   argument is treated as a bin clip. Packaged Playwright runs hidden and remains the repeatable UI
@@ -211,12 +211,12 @@ metadata, so the hub must reconcile into stable canonical identities before diff
 
 - Root `modifyOTIO.py`, `testOTIO.py`, `output.otio`, and `output_modified.otio` are early scratch
   helpers/assets. They are not part of the Electron workflow and should be reviewed before removal.
-- `snipsnap/README.md` is older and less complete than the repository root README.
+- `videogit/README.md` is older and less complete than the repository root README.
 - There is no tracked GitHub Actions workflow. Verification is local.
 
 ## Test evidence at handoff
 
-The audit ran from `snipsnap/` on Windows with Git 2.52.0 and Node 24.12.0 because `mise` was not
+The audit ran from `videogit/` on Windows with Git 2.52.0 and Node 24.12.0 because `mise` was not
 installed in that shell. Release/package work should still use the pinned Node 22.22.0.
 
 Current audit results before the documentation edit:
@@ -235,7 +235,7 @@ IPC, preview, Resolve, or collaboration changes rather than treating this paragr
 Official full gate:
 
 ```bash
-cd snipsnap
+cd videogit
 mise install
 mise exec -- npm ci
 mise exec -- npm run typecheck

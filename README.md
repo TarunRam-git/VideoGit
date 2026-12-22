@@ -1,7 +1,7 @@
-# SnipSnap
+# VideoGit
 
-SnipSnap is Git-style version control for video-editing timelines. You keep editing in DaVinci
-Resolve or Kdenlive; SnipSnap watches the saved timeline, explains what changed in editing terms,
+VideoGit is Git-style version control for video-editing timelines. You keep editing in DaVinci
+Resolve or Kdenlive; VideoGit watches the saved timeline, explains what changed in editing terms,
 and lets you stage, commit, branch, compare, and merge those decisions.
 
 It answers questions that ordinary project files do not answer well:
@@ -12,19 +12,19 @@ It answers questions that ordinary project files do not answer well:
 - Can two edits be combined safely, and where do they conflict?
 - What did an older commit look like using the media available on this computer?
 
-SnipSnap is not a video editor. It does not replace Resolve or Kdenlive, and it never puts footage
+VideoGit is not a video editor. It does not replace Resolve or Kdenlive, and it never puts footage
 inside Git. Git stores small, deterministic timeline snapshots; local media paths and footage stay
-outside the repository. VideoGit
+outside the repository.
 
 ## What works today
 
 ### Editor save tracking
 
-- **Kdenlive:** connect a native `.kdenlive` project once. While SnipSnap is running, every valid
-  **Ctrl+S** save is detected, converted to SnipSnap's timeline model, and shown as new working
+- **Kdenlive:** connect a native `.kdenlive` project once. While VideoGit is running, every valid
+  **Ctrl+S** save is detected, converted to VideoGit's timeline model, and shown as new working
   changes. A same-name `.otio` handoff is regenerated automatically.
 - **DaVinci Resolve:** connect a detected Resolve project and start save sync, or watch a manually
-  exported `.otio` file. A saved editor state becomes the timeline SnipSnap compares.
+  exported `.otio` file. A saved editor state becomes the timeline VideoGit compares.
 - Track folders containing Kdenlive projects or Resolve `.drp` and `.otio` exports from the project
   dashboard.
 - Stable identity reconciliation prevents normal editor rewrites from appearing as unrelated
@@ -32,7 +32,7 @@ outside the repository. VideoGit
 
 ### Useful timeline diffs
 
-SnipSnap reports changes as editing operations rather than raw JSON:
+VideoGit reports changes as editing operations rather than raw JSON:
 
 - clip additions, deletions, moves, trims, slips, splits, and joins;
 - track order and timeline structure;
@@ -55,7 +55,7 @@ separately stageable, while duplicate internal audio streams are grouped into th
 - Export any immutable commit to OpenTimelineIO.
 
 The underlying project repository contains normal Git objects, commits, parents, refs, branches,
-and tags. SnipSnap performs timeline-aware staging and merging itself; Git never text-merges the
+and tags. VideoGit performs timeline-aware staging and merging itself; Git never text-merges the
 timeline file.
 
 ### Preview and local collaboration
@@ -63,7 +63,7 @@ timeline file.
 - Preview an immutable commit from media linked on the current computer.
 - Compare revisions with a shared playhead and timeline view.
 - Relink missing footage without changing committed history.
-- Host a project to another SnipSnap computer on the same local network.
+- Host a project to another VideoGit computer on the same local network.
 - Pull and push Git history and transfer missing media outside Git in encrypted, resumable,
   hash-verified chunks.
 
@@ -76,7 +76,7 @@ NAT traversal yet.
 ```text
 Edit in Resolve or Kdenlive
         ↓ save
-SnipSnap detects the saved timeline
+VideoGit detects the saved timeline
         ↓
 Review semantic changes
         ↓
@@ -87,7 +87,7 @@ Commit → branch → compare → merge → export
 
 1. Connect a Resolve project or native Kdenlive project from the dashboard.
 2. Edit in the NLE and save.
-3. Review the **Changes** panel in SnipSnap.
+3. Review the **Changes** panel in VideoGit.
 4. Stage the changes that belong together and write a commit message.
 5. Create branches for alternate cuts, compare revisions, or merge completed work.
 6. Select a commit to preview it or export its immutable OTIO handoff.
@@ -97,7 +97,7 @@ Commit → branch → compare → merge → export
 For development and running from source:
 
 - Git 2.x on `PATH`;
-- Node.js **22.22.0** (pinned in `snipsnap/.mise.toml`);
+- Node.js **22.22.0** (pinned in `videogit/.mise.toml`);
 - npm;
 - [mise](https://mise.jdx.dev/) is recommended for selecting the pinned Node version.
 
@@ -111,13 +111,13 @@ for packaging: Electron Forge can exit early under it in this project.
 
 ## Install and run from source
 
-Clone the repository, then run the application from `snipsnap/`.
+Clone the repository, then run the application from `videogit/`.
 
 ### Linux and macOS
 
 ```bash
 git clone https://github.com/Nainikap/WhamBamVITShazam.git
-cd WhamBamVITShazam/snipsnap
+cd WhamBamVITShazam/videogit
 mise install
 mise exec -- npm ci
 mise exec -- npm start
@@ -127,7 +127,7 @@ mise exec -- npm start
 
 ```powershell
 git clone https://github.com/Nainikap/WhamBamVITShazam.git
-Set-Location WhamBamVITShazam\snipsnap
+Set-Location WhamBamVITShazam\videogit
 mise install
 mise exec -- npm ci
 mise exec -- npm start
@@ -144,7 +144,7 @@ npm start
 After the first install, the normal development command is:
 
 ```bash
-cd snipsnap
+cd videogit
 mise exec -- npm start
 ```
 
@@ -156,7 +156,7 @@ you press **Ctrl+C**.
 Run these commands on the operating system you want to package for:
 
 ```bash
-cd snipsnap
+cd videogit
 mise exec -- npm run package  # unpacked application under out/
 mise exec -- npm run make     # distributable for the current operating system
 ```
@@ -167,20 +167,20 @@ platform's installer.
 
 ## Connect Kdenlive
 
-1. Open SnipSnap and choose **Connect Kdenlive**.
+1. Open VideoGit and choose **Connect Kdenlive**.
 2. Select the native `.kdenlive` project. To discover several projects, choose **Track Kdenlive
    folder** instead.
 3. Keep editing in Kdenlive and press **Ctrl+S** normally.
-4. SnipSnap updates the working timeline automatically and shows semantic changes immediately.
+4. VideoGit updates the working timeline automatically and shows semantic changes immediately.
 5. Stage and commit the changes you want to keep.
 
-To open an older SnipSnap revision in Kdenlive:
+To open an older VideoGit revision in Kdenlive:
 
-1. Select the commit in SnipSnap.
+1. Select the commit in VideoGit.
 2. Choose **Prepare for Kdenlive**.
 3. In Kdenlive choose **File > OpenTimelineIO Import** and select the prepared `.otio` file.
 
-SnipSnap launches Kdenlive without passing the OTIO as a normal document because Kdenlive otherwise
+VideoGit launches Kdenlive without passing the OTIO as a normal document because Kdenlive otherwise
 adds it as a bin clip instead of importing its timeline. See the
 [Kdenlive integration guide](docs/KDENLIVE_INTEGRATION.md) for supported data and fidelity limits.
 
@@ -191,16 +191,16 @@ adds it as a bin clip instead of importing its timeline. See the
 1. In Resolve open **Preferences > System > General** and set **External scripting using** to
    **Local**.
 2. Open a Resolve project with a timeline and save it once.
-3. In SnipSnap select the detected project and choose **Start save sync**.
-4. Edit and save in Resolve. SnipSnap receives the latest saved timeline state.
-5. Review, stage, and commit the changes in SnipSnap.
+3. In VideoGit select the detected project and choose **Start save sync**.
+4. Edit and save in Resolve. VideoGit receives the latest saved timeline state.
+5. Review, stage, and commit the changes in VideoGit.
 
-SnipSnap observes saved state; it does not commit every keystroke or create commits automatically.
+VideoGit observes saved state; it does not commit every keystroke or create commits automatically.
 
 ### Export fallback
 
 If external scripting is unavailable, export a `.drp` and `.otio` beside each other and use
-**Track Resolve folder**, or connect the OTIO file directly from an existing project. SnipSnap also
+**Track Resolve folder**, or connect the OTIO file directly from an existing project. VideoGit also
 ships a Resolve menu script that can export the open project and its timelines. Installation and
 manual commands are documented in [resolve/README.md](resolve/README.md).
 
@@ -226,12 +226,12 @@ On the computer that owns the project:
 
 1. Open the project and choose **Host this project**.
 2. Send the pairing code to the collaborator over a trusted channel.
-3. Keep SnipSnap open during joins, pulls, and pushes.
+3. Keep VideoGit open during joins, pulls, and pushes.
 
 On the collaborator's computer:
 
 1. Choose **Join** and enter the pairing code.
-2. SnipSnap imports the advertised branches, tags, and commits.
+2. VideoGit imports the advertised branches, tags, and commits.
 3. Missing media downloads outside Git and is verified before publication.
 4. Commit on a branch and push the history back to the host.
 
@@ -241,17 +241,17 @@ is described in [the hosted collaboration plan](docs/HOSTED_COLLABORATION_PLAN.m
 ## Platform notes
 
 Kdenlive discovery checks common Linux, macOS, and Windows install locations and then `PATH`. Set
-`SNIPSNAP_KDENLIVE_BINARY` to the full executable path for portable or custom installations.
+`VIDEOGIT_KDENLIVE_BINARY` to the full executable path for portable or custom installations.
 
 Resolve discovery follows common application-data, project-library, and Scripts locations on all
 three platforms. Advanced overrides are available:
 
-- `SNIPSNAP_RESOLVE_ROOT`
-- `SNIPSNAP_RESOLVE_DATABASE`
-- `SNIPSNAP_RESOLVE_SCRIPTS`
-- `SNIPSNAP_RESOLVE_SCAN`
+- `VIDEOGIT_RESOLVE_ROOT`
+- `VIDEOGIT_RESOLVE_DATABASE`
+- `VIDEOGIT_RESOLVE_SCRIPTS`
+- `VIDEOGIT_RESOLVE_SCAN`
 
-The application's own local data is stored below Electron's per-user SnipSnap data directory. Test
+The application's own local data is stored below Electron's per-user VideoGit data directory. Test
 and end-to-end runs use temporary data roots and do not modify the normal project list.
 
 ## Architecture and security
@@ -276,7 +276,7 @@ React renderer
 ```text
 docs/                      Product, integration, architecture, and planning documents
 resolve/                   Resolve export and save-sync scripts
-snipsnap/                  Electron application
+videogit/                  Electron application
   src/domain/              Validated canonical timeline model
   src/adapters/            Resolve OTIO and native Kdenlive adapters
   src/diff/                Semantic diff and staging
@@ -290,7 +290,7 @@ snipsnap/                  Electron application
 
 ## Verify a change
 
-Run the complete local gate from `snipsnap/`:
+Run the complete local gate from `videogit/`:
 
 ```bash
 mise exec -- npm run typecheck

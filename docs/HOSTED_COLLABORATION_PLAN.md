@@ -63,7 +63,7 @@ Optional later: WebSocket presence and WebRTC data/media channels with TURN fall
   explicit ref discovery ([Git protocol v2](https://git-scm.com/docs/gitprotocol-v2)).
 - Enforce ref validation, repository authorization, quotas, and expected-old ref compare-and-swap
   on every push. The branch ref moves last.
-- Never let a generic host text-merge `timeline.json`. A SnipSnap merge service must run the existing
+- Never let a generic host text-merge `timeline.json`. A VideoGit merge service must run the existing
   conservative semantic merge, validate the result, create the two-parent commit, and update the ref
   with CAS.
 - Evaluate Forgejo as the initial Git transport/account substrate rather than rebuilding clone,

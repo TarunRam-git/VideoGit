@@ -1,7 +1,7 @@
-"""Run SnipSnapSync against a stand-in for Resolve.
+"""Run VideoGitSync against a stand-in for Resolve.
 
 Resolve itself cannot run in a test, but the files the script writes are a
-contract with the SnipSnap app. This exercises that contract for real: the
+contract with the VideoGit app. This exercises that contract for real: the
 script's own export and manifest code runs, only the application object is
 replaced.
 
@@ -16,7 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import SnipSnapSync  # noqa: E402
+import VideoGitSync  # noqa: E402
 
 
 class FakeTimeline:
@@ -115,8 +115,8 @@ def main() -> int:
         ]),
         FakeProject("Second Project", [FakeTimeline("Second Cut", fixture)]),
     ])
-    SnipSnapSync.connect = lambda: FakeResolve(manager)
-    return SnipSnapSync.run_once(output, every)
+    VideoGitSync.connect = lambda: FakeResolve(manager)
+    return VideoGitSync.run_once(output, every)
 
 
 if __name__ == "__main__":

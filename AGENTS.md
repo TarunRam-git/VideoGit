@@ -1,7 +1,7 @@
-# SnipSnap / VideoGit repository guide
+# VideoGit repository guide
 
 This repository implements the VideoGit V1 product described in `docs/`. The Electron
-application currently lives in `snipsnap/`. Read this file and `docs/README.md` before
+application currently lives in `videogit/`. Read this file and `docs/README.md` before
 making changes.
 
 ## Source of truth and scope
@@ -60,7 +60,7 @@ adapters, and arbitrary effects. Those are V2 unless the authoritative plan chan
 
 ## Application layout
 
-Keep V1 code inside `snipsnap/src/` with these boundaries:
+Keep V1 code inside `videogit/src/` with these boundaries:
 
 - `domain/`: schemas, frame math, canonical serialization, fixture builders.
 - `diff/`: pure semantic diff and hunk application.
@@ -80,9 +80,9 @@ services may use Node APIs but must not import renderer code.
 
 ## Development environment
 
-- Use the project-pinned Node version in `snipsnap/.mise.toml` (Node 22.22.0). Electron Forge
+- Use the project-pinned Node version in `videogit/.mise.toml` (Node 22.22.0). Electron Forge
   7 packaging is known to exit early under Node 26.
-- Run project commands from `snipsnap/`, normally through `mise exec -- npm ...`.
+- Run project commands from `videogit/`, normally through `mise exec -- npm ...`.
 - Keep TypeScript strict. Validate data at every IO boundary with Zod.
 - Never commit `node_modules/`, `out/`, `.vite/`, runtime repositories, or user media.
 

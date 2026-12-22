@@ -1,6 +1,6 @@
-# SnipSnap documentation
+# VideoGit documentation
 
-The [main README](../README.md) is the starting point for what SnipSnap does, how to install it, how
+The [main README](../README.md) is the starting point for what VideoGit does, how to install it, how
 to connect Resolve or Kdenlive, and how to run the test suite.
 
 ## Current product guides
@@ -12,7 +12,7 @@ to connect Resolve or Kdenlive, and how to run the test suite.
   installation, export locations, and the manual fallback.
 - [Hosted collaboration plan](HOSTED_COLLABORATION_PLAN.md) reasons through a future durable remote
   service. It is a plan, not behavior present in the desktop app.
-- [Studio Graphite design system](SnipSnap_Studio_Graphite_Design_System.md) records the interface
+- [Studio Graphite design system](VideoGit_Studio_Graphite_Design_System.md) records the interface
   language and visual constraints.
 - [Contributor handoff](HANDOFF.md) records implementation context for continuing engineering work.
 
@@ -30,14 +30,14 @@ React renderer → typed context-isolated preload IPC → Electron main → appl
 ```
 
 The renderer is sandboxed. Node, Electron, filesystem, cryptography, and child-process access stay
-in the main process. SnipSnap stores complete canonical `timeline.json` snapshots in native Git and
+in the main process. VideoGit stores complete canonical `timeline.json` snapshots in native Git and
 computes semantic diff, staging, and merge behavior in TypeScript. Git never text-merges the
 timeline.
 
-Resolve and Kdenlive remain the editors. SnipSnap detects their saved timeline state, versions the
+Resolve and Kdenlive remain the editors. VideoGit detects their saved timeline state, versions the
 portable editing decisions, and previews immutable commits from media linked on the current
 computer. Native editor files, local media paths, and footage remain outside Git.
 
-The desktop app also supports direct same-network host/join/pull/push between two running SnipSnap
+The desktop app also supports direct same-network host/join/pull/push between two running VideoGit
 instances. It does not currently provide hosted identities, public repositories, permissions,
 review requests, internet relays, or cloud media storage.
